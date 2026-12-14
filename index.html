@@ -156,6 +156,9 @@
         <button class="btn btn-success" onclick="openReviewChoiceModal()">
           開始複習
         </button>
+        <button class="btn btn-primary" onclick="startReview('學習')">
+          執行學習(Beta版)
+        </button>
         <button class="btn btn-secondary header-sign-in" id="headerSignInButton" onclick="signInWithGoogle()" hidden>
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
             <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
@@ -308,6 +311,11 @@
         </div>
 
         <div class="form-row">
+          <label class="form-label" for="phoneticInput">音標（選填）</label>
+          <input type="text" id="phoneticInput" class="form-control" placeholder="例: /ˈwɔːtər/">
+        </div>
+
+        <div class="form-row">
           <label class="form-label" for="exampleEnInput">英文例句</label>
           <input type="text" id="exampleEnInput" class="form-control" placeholder="例: I like drinking water.">
         </div>
@@ -335,7 +343,7 @@
   <div class="modal-backdrop" id="reviewChoiceModal" role="dialog" aria-modal="true">
     <div class="modal-window" style="max-width: 460px;">
       <div class="modal-header">
-        <h3>選擇複習方式</h3>
+        <h3>選擇學習方式</h3>
         <button class="close-btn" onclick="closeReviewChoiceModal()" aria-label="關閉"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
       </div>
       <div class="modal-body" style="padding: 24px 20px;">
@@ -372,6 +380,20 @@
               <div style="font-size: 0.85rem; color: var(--text-secondary);">看中文與詞性輸入正確拼寫，驗證拼字掌握度</div>
             </div>
           </div>
+
+          <!-- Choice 3: Phonics Syllable Learning -->
+          <div onclick="startReview('學習')"
+            style="border: 2px solid var(--border-color); border-radius: var(--radius-lg); padding: 18px; cursor: pointer; transition: all var(--transition-fast); display: flex; align-items: center; gap: 16px; background: var(--bg-card);"
+            onmouseover="this.style.borderColor='#10b981'" onmouseout="this.style.borderColor='var(--border-color)'">
+            <div class="review-choice-icon review-choice-learning">
+              <svg class="icon" aria-hidden="true"><use href="#icon-book-open"></use></svg>
+            </div>
+            <div>
+              <div style="font-weight: 700; font-size: 1.1rem; color: var(--text-primary); margin-bottom: 4px;">
+                執行學習（Phonics 音節切分）</div>
+              <div style="font-size: 0.85rem; color: var(--text-secondary);">標示母音、套用 V/C 與 VC/CV 規則，查看音節、音標與中文意思</div>
+            </div>
+          </div>
         </div>
 
         <div style="margin-top: 20px; padding-top: 14px; border-top: 1px dashed var(--border-color);">
@@ -382,6 +404,47 @@
           </label>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       REVIEW VIEW 0: Phonics Syllable Learning Overlay
+       ======================================================================== -->
+  <div class="review-overlay" id="learningOverlay">
+    <div class="review-topbar">
+      <div class="review-progress-info" id="learningProgress">學習 1 / 10</div>
+      <button class="review-close" onclick="exitReview()"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg> 結束學習</button>
+    </div>
+
+    <div class="learning-stage">
+      <div class="learning-word" id="learningWord">word</div>
+      <div class="learning-vowel-marks" id="learningVowelMarks" aria-label="母音位置"></div>
+
+      <div class="learning-info-grid">
+        <section class="learning-info-card">
+          <div class="learning-label">音節切分結果</div>
+          <div class="learning-syllables" id="learningSyllables">word</div>
+        </section>
+        <section class="learning-info-card">
+          <div class="learning-label">音標</div>
+          <div class="learning-phonetic" id="learningPhonetic">查詢中...</div>
+        </section>
+        <section class="learning-info-card learning-meaning-card">
+          <div class="learning-label">中文意思</div>
+          <div class="learning-meaning" id="learningMeaning">中文意思</div>
+          <div class="learning-type" id="learningType">n.</div>
+        </section>
+      </div>
+
+      <section class="learning-rule-card">
+        <div class="learning-label">Phonics 切分規則</div>
+        <div class="learning-rule-details" id="learningRuleDetails"></div>
+      </section>
+    </div>
+
+    <div class="learning-navigation">
+      <button class="btn btn-secondary" id="learningPreviousButton" onclick="previousLearningWord()">上一個</button>
+      <button class="btn btn-primary" id="learningNextButton" onclick="nextLearningWord()">下一個</button>
     </div>
   </div>
 
@@ -1297,6 +1360,7 @@
       document.getElementById("meaningInput").value = "";
       document.getElementById("exampleEnInput").value = "";
       document.getElementById("exampleZhInput").value = "";
+      document.getElementById("phoneticInput").value = "";
       document.getElementById("noteInput").value = "";
       document.getElementById("wordModal").classList.add("show");
       document.getElementById("wordInput").focus();
@@ -1314,6 +1378,7 @@
       document.getElementById("meaningInput").value = word.meaning || "";
       document.getElementById("exampleEnInput").value = word.exampleEn || "";
       document.getElementById("exampleZhInput").value = word.exampleZh || "";
+      document.getElementById("phoneticInput").value = word.phonetic || "";
       document.getElementById("noteInput").value = word.note || "";
       document.getElementById("wordModal").classList.add("show");
     }
@@ -1330,6 +1395,7 @@
       const meaning = document.getElementById("meaningInput").value.trim();
       const exampleEn = document.getElementById("exampleEnInput").value.trim();
       const exampleZh = document.getElementById("exampleZhInput").value.trim();
+      const phonetic = document.getElementById("phoneticInput").value.trim();
       const note = document.getElementById("noteInput").value.trim();
 
       if (!word || !meaning) {
@@ -1341,7 +1407,7 @@
         // Edit existing
         const idx = words.findIndex(w => w.id === id);
         if (idx !== -1) {
-          words[idx] = { ...words[idx], word, type, status, meaning, exampleEn, exampleZh, note };
+          words[idx] = { ...words[idx], word, type, status, meaning, exampleEn, exampleZh, phonetic, note };
         }
       } else {
         // Create new
@@ -1353,6 +1419,7 @@
           meaning,
           exampleEn,
           exampleZh,
+          phonetic,
           note
         };
         words.unshift(newWord);
@@ -1383,7 +1450,7 @@
        -------------------------------------------------------------------------- */
     let reviewDeck = [];
     let reviewIndex = 0;
-    let reviewMode = ""; // '卡牌' or '拼字'
+    let reviewMode = ""; // '卡牌'、'拼字' or '學習'
     let reviewResults = { correct: 0, wrong: 0, total: 0 };
     let reviewStatusUpdates = new Map();
 
@@ -1429,6 +1496,8 @@
 
       if (mode === "卡牌") {
         initFlashcardMode();
+      } else if (mode === "學習") {
+        initLearningMode();
       } else {
         await initSpellingMode();
       }
@@ -1437,12 +1506,187 @@
     function exitReview() {
       document.getElementById("flashcardOverlay").classList.remove("show");
       document.getElementById("spellingOverlay").classList.remove("show");
+      document.getElementById("learningOverlay").classList.remove("show");
       window.removeEventListener("keydown", handleReviewKeydown);
+      window.removeEventListener("keydown", handleLearningKeydown);
       renderWordList();
     }
 
     /* --------------------------------------------------------------------------
-       7. Review Mode A: 3D Flashcard
+       7. Learning Mode: Phonics Syllable Division
+       -------------------------------------------------------------------------- */
+    let currentLearningWord = null;
+    let learningLookupRequestId = 0;
+    const phoneticLookupCache = new Map();
+
+    function divideSyllables(word) {
+      const cleanWord = String(word || "").replace(/[^a-z]/gi, "").toLowerCase();
+      const vowelIndices = [];
+      const vowelPositions = [];
+
+      for (let index = 0; index < cleanWord.length; index++) {
+        if ("aeiou".includes(cleanWord[index])) {
+          vowelIndices.push(index);
+          vowelPositions.push({ index: index + 1, letter: cleanWord[index] });
+        }
+      }
+
+      const boundaries = new Set();
+      const ruleDetails = [];
+
+      for (let index = 0; index < vowelIndices.length - 1; index++) {
+        const firstVowelIndex = vowelIndices[index];
+        const secondVowelIndex = vowelIndices[index + 1];
+        const consonantsBetween = secondVowelIndex - firstVowelIndex - 1;
+
+        if (consonantsBetween === 1) {
+          const boundary = firstVowelIndex + 1;
+          boundaries.add(boundary);
+          ruleDetails.push(`V/C（單輔音）：第 ${boundary} / ${boundary + 1} 個字母間切分（母音 ${cleanWord[firstVowelIndex]}）`);
+        } else if (consonantsBetween >= 2) {
+          const boundary = firstVowelIndex + 2;
+          boundaries.add(boundary);
+          ruleDetails.push(`VC/CV（雙輔音）：第 ${boundary} / ${boundary + 1} 個字母間切分（母音 ${cleanWord[firstVowelIndex]} / ${cleanWord[secondVowelIndex]}）`);
+        }
+      }
+
+      const syllables = [];
+      let cursor = 0;
+      [...boundaries].sort((a, b) => a - b).forEach(boundary => {
+        syllables.push(cleanWord.slice(cursor, boundary));
+        cursor = boundary;
+      });
+      syllables.push(cleanWord.slice(cursor));
+
+      return {
+        cleanWord,
+        syllables: syllables.filter(Boolean),
+        vowelPositions,
+        ruleDetails
+      };
+    }
+
+    function renderLearningVowels(word, vowelPositions) {
+      const chars = Array.from(String(word || "").replace(/[^a-z]/gi, ""));
+      let position = 0;
+      return chars.map(char => {
+        position++;
+        const vowelPosition = vowelPositions.find(item => item.index === position);
+        if (!vowelPosition) return escapeHtml(char);
+        return `<span class="learning-vowel" title="母音位置 ${position}">${escapeHtml(char)}</span>`;
+      }).join("");
+    }
+
+    async function lookupWordPhonetic(word) {
+      const lookupWord = String(word || "").trim().toLowerCase();
+      if (phoneticLookupCache.has(lookupWord)) {
+        return phoneticLookupCache.get(lookupWord);
+      }
+
+      const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(lookupWord)}`);
+      if (!response.ok) {
+        throw new Error(`音標查詢失敗（HTTP ${response.status}）`);
+      }
+
+      const entries = await response.json();
+      const entry = Array.isArray(entries) ? entries[0] : null;
+      const phonetic = entry?.phonetic ||
+        entry?.phonetics?.find(item => item && item.text)?.text;
+      if (!phonetic) {
+        throw new Error("查無音標");
+      }
+
+      phoneticLookupCache.set(lookupWord, phonetic);
+      return phonetic;
+    }
+
+    async function loadLearningPhonetic(word) {
+      const requestId = ++learningLookupRequestId;
+      const phoneticEl = document.getElementById("learningPhonetic");
+      phoneticEl.title = "";
+      if (word.phonetic) {
+        phoneticEl.textContent = word.phonetic;
+        return;
+      }
+
+      phoneticEl.textContent = "查詢中...";
+      try {
+        const phonetic = await lookupWordPhonetic(word.word);
+        if (requestId !== learningLookupRequestId) return;
+        phoneticEl.textContent = phonetic;
+      } catch (error) {
+        if (requestId !== learningLookupRequestId) return;
+        phoneticEl.textContent = "查無音標，可在編輯單字中填寫";
+        phoneticEl.title = error.message;
+      }
+    }
+
+    function initLearningMode() {
+      document.getElementById("learningOverlay").classList.add("show");
+      window.addEventListener("keydown", handleLearningKeydown);
+      showLearningWord(reviewIndex);
+    }
+
+    function showLearningWord(index) {
+      if (index >= reviewDeck.length) {
+        finishLearning();
+        return;
+      }
+
+      currentLearningWord = reviewDeck[index];
+      const analysis = divideSyllables(currentLearningWord.word);
+      document.getElementById("learningProgress").textContent = `學習 ${index + 1} / ${reviewDeck.length}`;
+      document.getElementById("learningWord").textContent = currentLearningWord.word;
+      document.getElementById("learningVowelMarks").innerHTML =
+        `母音位置：${analysis.vowelPositions.map(item => `${item.index}（${item.letter}）`).join("、") || "無"}<br>` +
+        `<span class="learning-marked-word">${renderLearningVowels(currentLearningWord.word, analysis.vowelPositions)}</span>`;
+      document.getElementById("learningSyllables").textContent = analysis.syllables.join(" · ");
+      document.getElementById("learningMeaning").textContent = currentLearningWord.meaning;
+      document.getElementById("learningType").textContent = currentLearningWord.type || "n.";
+      document.getElementById("learningRuleDetails").innerHTML =
+        analysis.ruleDetails.length > 0
+          ? analysis.ruleDetails.map(rule => `<div>${escapeHtml(rule)}</div>`).join("")
+          : "<div>此單字沒有可套用 V/C 或 VC/CV 的相鄰母音切分。</div>";
+      document.getElementById("learningPreviousButton").disabled = index === 0;
+      document.getElementById("learningNextButton").textContent =
+        index === reviewDeck.length - 1 ? "完成學習" : "下一個";
+      loadLearningPhonetic(currentLearningWord);
+    }
+
+    function previousLearningWord() {
+      if (reviewIndex <= 0) return;
+      reviewIndex--;
+      showLearningWord(reviewIndex);
+    }
+
+    function nextLearningWord() {
+      reviewIndex++;
+      showLearningWord(reviewIndex);
+    }
+
+    async function finishLearning() {
+      exitReview();
+      await showAppDialog("本次 Phonics 音節學習已完成！", {
+        variant: "success",
+        title: "學習完成"
+      });
+    }
+
+    function handleLearningKeydown(e) {
+      if (!document.getElementById("learningOverlay").classList.contains("show")) return;
+      if (e.key === "ArrowRight" || e.key === "Enter") {
+        e.preventDefault();
+        nextLearningWord();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        previousLearningWord();
+      } else if (e.key === "Escape") {
+        exitReview();
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       8. Review Mode A: 3D Flashcard
        -------------------------------------------------------------------------- */
     let currentReviewWord = null;
     let isCardFlipped = false;
@@ -1521,7 +1765,7 @@
     }
 
     /* --------------------------------------------------------------------------
-       8. Review Mode B: Spelling Challenge
+       9. Review Mode B: Spelling Challenge
        -------------------------------------------------------------------------- */
     let currentSpellingWord = null;
     let revealedHintsCount = 0;
@@ -1611,7 +1855,7 @@
     }
 
     /* --------------------------------------------------------------------------
-       9. Review Finish & Summary
+       10. Review Finish & Summary
        -------------------------------------------------------------------------- */
     async function finishReview() {
       exitReview();
@@ -1650,7 +1894,7 @@
     }
 
     /* --------------------------------------------------------------------------
-       10. Backup, Restore & Clear
+       11. Backup, Restore & Clear
        -------------------------------------------------------------------------- */
     function openSettings() {
       document.getElementById("settingsModal").classList.add("show");
@@ -1818,7 +2062,7 @@
     }
 
     /* --------------------------------------------------------------------------
-       11. Utilities
+       12. Utilities
        -------------------------------------------------------------------------- */
     function shuffleArray(arr) {
       const copy = [...arr];
