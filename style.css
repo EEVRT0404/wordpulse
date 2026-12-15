@@ -65,6 +65,19 @@
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 
+#learningOverlay {
+  justify-content: flex-start;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+#learningOverlay > .review-topbar,
+#learningOverlay > .learning-stage,
+#learningOverlay > .learning-navigation {
+  flex-shrink: 0;
+}
+
 .learning-word {
   font-size: clamp(2.4rem, 8vw, 4.2rem);
   font-weight: 800;
@@ -129,6 +142,13 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.learning-label-with-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .learning-syllables {
@@ -1271,7 +1291,8 @@ body {
   display: none;
 }
 
-body.dialog-open {
+body.dialog-open,
+body.review-open {
   overflow: hidden;
 }
 

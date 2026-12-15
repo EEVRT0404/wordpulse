@@ -157,7 +157,7 @@
           開始複習
         </button>
         <button class="btn btn-primary" onclick="startReview('學習')">
-          執行學習(Beta版)
+          執行學習
         </button>
         <button class="btn btn-secondary header-sign-in" id="headerSignInButton" onclick="signInWithGoogle()" hidden>
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
@@ -426,7 +426,13 @@
           <div class="learning-syllables" id="learningSyllables">word</div>
         </section>
         <section class="learning-info-card">
-          <div class="learning-label">音標</div>
+          <div class="learning-label learning-label-with-action">
+            <span>音標</span>
+            <button class="speech-btn" onclick="speakText(currentLearningWord.word)"
+              title="朗讀發音" aria-label="朗讀目前單字發音">
+              <svg class="icon" aria-hidden="true"><use href="#icon-volume"></use></svg>
+            </button>
+          </div>
           <div class="learning-phonetic" id="learningPhonetic">查詢中...</div>
         </section>
         <section class="learning-info-card learning-meaning-card">
@@ -1469,6 +1475,7 @@
     async function startReview(mode) {
       closeReviewChoiceModal();
       reviewMode = mode;
+      document.body.classList.add("review-open");
 
       const unmasteredOnly = document.getElementById("reviewFilterUnmastered").checked;
       if (unmasteredOnly) {
@@ -1504,6 +1511,7 @@
     }
 
     function exitReview() {
+      document.body.classList.remove("review-open");
       document.getElementById("flashcardOverlay").classList.remove("show");
       document.getElementById("spellingOverlay").classList.remove("show");
       document.getElementById("learningOverlay").classList.remove("show");
@@ -1609,14 +1617,14 @@
         return;
       }
 
-      phoneticEl.textContent = "查詢中...";
+      phoneticEl.textContent = "音標查詢中...";
       try {
         const phonetic = await lookupWordPhonetic(word.word);
         if (requestId !== learningLookupRequestId) return;
         phoneticEl.textContent = phonetic;
       } catch (error) {
         if (requestId !== learningLookupRequestId) return;
-        phoneticEl.textContent = "查無音標，可在編輯單字中填寫";
+        phoneticEl.textContent = "查無音標";
         phoneticEl.title = error.message;
       }
     }
