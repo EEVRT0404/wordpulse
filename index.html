@@ -11,7 +11,7 @@
   <!-- PWA Manifest & App Icons -->
   <link rel="manifest" href="manifest.json?v=7">
   <link rel="apple-touch-icon" href="Logo.png?v=7">
-  <meta name="theme-color" content="#6366f1" id="themeColorMeta">
+  <meta name="theme-color" content="#4f46e5" id="themeColorMeta">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="WordPulse">
@@ -24,7 +24,7 @@
     rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 
 <body>
@@ -126,6 +126,12 @@
       <rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
       <path d="M8 21h8m-4-4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
     </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path d="M7 5.5v13l11-6.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
     <symbol id="icon-database" viewBox="0 0 24 24">
       <ellipse cx="12" cy="5" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
       <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="1.8"/>
@@ -141,23 +147,23 @@
         </div>
         <div class="brand-info">
           <h1>WordPulse 單字脈動</h1>
-          <p>智慧英文背單字小程式 · 3D 卡牌與拼字互動學習</p>
+          <p>智慧英文背單字app · 3D 卡牌與拼字互動學習</p>
         </div>
       </div>
 
       <div class="header-actions">
-        <button class="btn btn-secondary" onclick="openSettings()" title="開啟設定">
-          <svg class="icon" aria-hidden="true"><use href="#icon-settings"></use></svg>
-          設定
-        </button>
         <button class="btn btn-primary" onclick="openAddModal()">
+          <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
           新增單字
         </button>
         <button class="btn btn-success" onclick="openReviewChoiceModal()">
-          開始複習
+          <svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>
+          開始學習
         </button>
-        <button class="btn btn-primary" onclick="startReview('學習')">
-          執行學習
+        <span class="header-divider" aria-hidden="true"></span>
+        <button class="btn btn-secondary" onclick="openSettings()" title="開啟設定">
+          <svg class="icon" aria-hidden="true"><use href="#icon-settings"></use></svg>
+          設定
         </button>
         <button class="btn btn-secondary header-sign-in" id="headerSignInButton" onclick="signInWithGoogle()" hidden>
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
@@ -340,65 +346,53 @@
   <!-- ========================================================================
        MODAL 2: Review Mode Choice Modal
        ======================================================================== -->
-  <div class="modal-backdrop" id="reviewChoiceModal" role="dialog" aria-modal="true">
-    <div class="modal-window" style="max-width: 460px;">
+  <div class="modal-backdrop" id="reviewChoiceModal" role="dialog" aria-modal="true" aria-labelledby="reviewChoiceTitle">
+    <div class="modal-window modal-window-sm">
       <div class="modal-header">
-        <h3>選擇學習方式</h3>
+        <h3 id="reviewChoiceTitle">選擇學習方式</h3>
         <button class="close-btn" onclick="closeReviewChoiceModal()" aria-label="關閉"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
       </div>
-      <div class="modal-body" style="padding: 24px 20px;">
-        <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.9rem;">
+      <div class="modal-body">
+        <p class="review-choice-intro">
           選擇適合您的學習節奏，強化記憶迴路：
         </p>
 
-        <div style="display: flex; flex-direction: column; gap: 14px;">
-          <!-- Choice 1: Flashcard -->
-          <div onclick="startReview('卡牌')"
-            style="border: 2px solid var(--border-color); border-radius: var(--radius-lg); padding: 18px; cursor: pointer; transition: all var(--transition-fast); display: flex; align-items: center; gap: 16px; background: var(--bg-card);"
-            onmouseover="this.style.borderColor='var(--primary)'"
-            onmouseout="this.style.borderColor='var(--border-color)'">
-            <div class="review-choice-icon review-choice-flashcard">
-              <svg class="icon" aria-hidden="true"><use href="#icon-cards"></use></svg>
-            </div>
-            <div>
-              <div style="font-weight: 700; font-size: 1.1rem; color: var(--text-primary); margin-bottom: 4px;">3D
-                卡牌翻轉記憶</div>
-              <div style="font-size: 0.85rem; color: var(--text-secondary);">經典閃卡模式，點擊翻面看釋義，自主評定熟記度</div>
-            </div>
-          </div>
-
-          <!-- Choice 2: Spelling -->
-          <div onclick="startReview('拼字')"
-            style="border: 2px solid var(--border-color); border-radius: var(--radius-lg); padding: 18px; cursor: pointer; transition: all var(--transition-fast); display: flex; align-items: center; gap: 16px; background: var(--bg-card);"
-            onmouseover="this.style.borderColor='#0ea5e9'" onmouseout="this.style.borderColor='var(--border-color)'">
-            <div class="review-choice-icon review-choice-spelling">
-              <svg class="icon" aria-hidden="true"><use href="#icon-keyboard"></use></svg>
-            </div>
-            <div>
-              <div style="font-weight: 700; font-size: 1.1rem; color: var(--text-primary); margin-bottom: 4px;">拼字大挑戰測驗
-              </div>
-              <div style="font-size: 0.85rem; color: var(--text-secondary);">看中文與詞性輸入正確拼寫，驗證拼字掌握度</div>
-            </div>
-          </div>
-
-          <!-- Choice 3: Phonics Syllable Learning -->
-          <div onclick="startReview('學習')"
-            style="border: 2px solid var(--border-color); border-radius: var(--radius-lg); padding: 18px; cursor: pointer; transition: all var(--transition-fast); display: flex; align-items: center; gap: 16px; background: var(--bg-card);"
-            onmouseover="this.style.borderColor='#10b981'" onmouseout="this.style.borderColor='var(--border-color)'">
+        <div class="review-choice-list">
+          <!-- Choice 1: Phonics Syllable Learning -->
+          <button type="button" class="review-choice-card is-learning" onclick="startReview('學習')">
             <div class="review-choice-icon review-choice-learning">
               <svg class="icon" aria-hidden="true"><use href="#icon-book-open"></use></svg>
             </div>
-            <div>
-              <div style="font-weight: 700; font-size: 1.1rem; color: var(--text-primary); margin-bottom: 4px;">
-                執行學習（Phonics 音節切分）</div>
-              <div style="font-size: 0.85rem; color: var(--text-secondary);">標示母音、套用 V/C 與 VC/CV 規則，查看音節、音標與中文意思</div>
+            <div class="review-choice-copy">
+              <div class="review-choice-title">學習：（Phonics 音節切分）</div>
+              <div class="review-choice-desc">標示母音、套用 V/C 與 VC/CV 規則，查看音節、音標與中文意思</div>
             </div>
-          </div>
+          </button>
+          <!-- Choice 2: Flashcard -->
+          <button type="button" class="review-choice-card is-flashcard" onclick="startReview('卡牌')">
+            <div class="review-choice-icon review-choice-flashcard">
+              <svg class="icon" aria-hidden="true"><use href="#icon-cards"></use></svg>
+            </div>
+            <div class="review-choice-copy">
+              <div class="review-choice-title">複習：3D 卡牌翻轉記憶</div>
+              <div class="review-choice-desc">經典閃卡模式，點擊翻面看釋義，自主評定熟記度</div>
+            </div>
+          </button>
+
+          <!-- Choice 3: Spelling -->
+          <button type="button" class="review-choice-card is-spelling" onclick="startReview('拼字')">
+            <div class="review-choice-icon review-choice-spelling">
+              <svg class="icon" aria-hidden="true"><use href="#icon-keyboard"></use></svg>
+            </div>
+            <div class="review-choice-copy">
+              <div class="review-choice-title">複習：拼字大挑戰測驗</div>
+              <div class="review-choice-desc">看中文與詞性輸入正確拼寫，驗證拼字掌握度</div>
+            </div>
+          </button>
         </div>
 
-        <div style="margin-top: 20px; padding-top: 14px; border-top: 1px dashed var(--border-color);">
-          <label
-            style="font-size: 0.85rem; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; cursor: pointer;">
+        <div class="review-choice-footer">
+          <label class="review-choice-checkbox">
             <input type="checkbox" id="reviewFilterUnmastered" checked>
             <span>優先複習「未熟記」單字（陌生 + 學習中）</span>
           </label>
@@ -555,31 +549,31 @@
   <!-- ========================================================================
        MODAL 3: Review Result Summary Modal
        ======================================================================== -->
-  <div class="modal-backdrop" id="summaryModal" role="dialog" aria-modal="true">
-    <div class="modal-window" style="max-width: 440px;">
+  <div class="modal-backdrop" id="summaryModal" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+    <div class="modal-window modal-window-xs">
       <div class="modal-body summary-card">
         <div class="summary-art"><svg class="icon" aria-hidden="true"><use href="#icon-party"></use></svg></div>
-        <h3 style="font-size: 1.4rem; font-weight: 700; margin-top: 8px;">複習完成！</h3>
-        <p style="color: var(--text-secondary); font-size: 0.9rem;" id="summarySubTitle">本次學習表現相當出色！</p>
+        <h3 class="summary-title" id="summaryTitle">複習完成！</h3>
+        <p class="summary-subtitle" id="summarySubTitle">本次學習表現相當出色！</p>
 
         <div class="summary-score" id="summaryScore">100%</div>
 
         <div class="summary-details">
           <div class="summary-stat-box">
-            <div class="num" style="color: #10b981;" id="sumCorrectCount">0</div>
-            <div style="font-size: 0.78rem; color: var(--text-secondary);">完全熟記</div>
+            <div class="num summary-num-correct" id="sumCorrectCount">0</div>
+            <div class="summary-stat-label">完全熟記</div>
           </div>
           <div class="summary-stat-box">
-            <div class="num" style="color: #ef4444;" id="sumWrongCount">0</div>
-            <div style="font-size: 0.78rem; color: var(--text-secondary);">仍需加強</div>
+            <div class="num summary-num-wrong" id="sumWrongCount">0</div>
+            <div class="summary-stat-label">仍需加強</div>
           </div>
           <div class="summary-stat-box">
-            <div class="num" style="color: var(--primary);" id="sumTotalCount">0</div>
-            <div style="font-size: 0.78rem; color: var(--text-secondary);">複習總數</div>
+            <div class="num summary-num-total" id="sumTotalCount">0</div>
+            <div class="summary-stat-label">複習總數</div>
           </div>
         </div>
 
-        <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="closeSummaryModal()">
+        <button class="btn btn-primary summary-cta" onclick="closeSummaryModal()">
           完成並返回列表
         </button>
       </div>
@@ -1204,9 +1198,10 @@
       if (words.length === 0) {
         listEl.innerHTML = `
           <div class="empty-state">
+            <div class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg></div>
             <h3>目前尚未新增任何單字</h3>
             <p>點擊上方「新增單字」建立英文單字卡，或前往「設定 → 資料管理」匯入單字清單。</p>
-            <button class="btn btn-primary" onclick="openAddModal()">立即新增第一個單字</button>
+            <button class="btn btn-primary" onclick="openAddModal()"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> 立即新增第一個單字</button>
           </div>
         `;
         return;
@@ -1247,6 +1242,7 @@
             <div class="card-header">
               <div class="word-title-area">
                 <span class="word-text">${escapeHtml(item.word)}</span>
+                ${item.phonetic ? `<span class="word-phonetic">${escapeHtml(item.phonetic)}</span>` : ""}
               </div>
               <button class="speech-btn" onclick="speakText('${escapeQuotes(item.word)}')" title="發音"><svg class="icon" aria-hidden="true"><use href="#icon-volume"></use></svg></button>
             </div>
@@ -1928,7 +1924,7 @@
     function applyThemeMode(mode) {
       const isDark = mode === "dark" || (mode === "system" && systemThemeQuery.matches);
       document.documentElement.dataset.theme = isDark ? "dark" : "light";
-      document.getElementById("themeColorMeta").content = isDark ? "#0b1120" : "#6366f1";
+      document.getElementById("themeColorMeta").content = isDark ? "#070b14" : "#4f46e5";
     }
 
     function loadAppearance() {

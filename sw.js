@@ -2,11 +2,11 @@
    WordPulse Service Worker - Offline Cache & PWA Support
    ========================================================================== */
 
-const CACHE_NAME = 'wordpulse-cache-v11';
+const CACHE_NAME = 'wordpulse-cache-v12';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './style.css?v=7',
+  './style.css?v=8',
   './manifest.json?v=7',
   './Logo.png?v=7'
 ];
