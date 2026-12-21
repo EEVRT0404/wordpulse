@@ -24,7 +24,7 @@
     rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 
 <body>
@@ -912,12 +912,32 @@
       const trigger = document.getElementById("accountMenuTrigger");
       menu.hidden = true;
       trigger.setAttribute("aria-expanded", "false");
+      const accountMenu = document.getElementById("accountMenu");
+      if (menu.parentElement !== accountMenu) {
+        accountMenu.appendChild(menu);
+      }
     }
 
     window.toggleAccountMenu = function () {
       const menu = document.getElementById("accountMenuPanel");
       const trigger = document.getElementById("accountMenuTrigger");
       const isOpening = menu.hidden;
+
+      if (isOpening) {
+        document.body.appendChild(menu);
+        const triggerRect = trigger.getBoundingClientRect();
+        const menuWidth = Math.min(192, window.innerWidth - 32);
+        const left = Math.max(16, Math.min(triggerRect.right - menuWidth, window.innerWidth - menuWidth - 16));
+        const belowTop = triggerRect.bottom + 10;
+        const menuHeight = 106;
+        const top = belowTop + menuHeight <= window.innerHeight - 16
+          ? belowTop
+          : Math.max(16, triggerRect.top - menuHeight - 10);
+
+        menu.style.left = `${left}px`;
+        menu.style.top = `${top}px`;
+      }
+
       menu.hidden = !isOpening;
       trigger.setAttribute("aria-expanded", String(isOpening));
     };
@@ -929,7 +949,9 @@
     };
 
     document.addEventListener("click", (event) => {
-      if (!document.getElementById("accountMenu").contains(event.target)) {
+      const accountMenu = document.getElementById("accountMenu");
+      const menu = document.getElementById("accountMenuPanel");
+      if (!accountMenu.contains(event.target) && !menu.contains(event.target)) {
         closeAccountMenu();
       }
     });

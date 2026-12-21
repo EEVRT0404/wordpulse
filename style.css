@@ -242,7 +242,7 @@ textarea:focus-visible,
 .app-header {
   position: sticky;
   top: 14px;
-  z-index: 40;
+  z-index: 100;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -348,6 +348,7 @@ textarea:focus-visible,
 /* Account Menu */
 .account-menu {
   position: relative;
+  z-index: 120;
   min-width: 0;
   max-width: 170px;
 }
@@ -422,10 +423,10 @@ textarea:focus-visible,
 }
 
 .account-menu-panel {
-  position: absolute;
-  z-index: 60;
-  top: calc(100% + 10px);
-  right: 0;
+  position: fixed;
+  z-index: 5000;
+  top: 0;
+  left: 0;
   width: min(192px, calc(100vw - 32px));
   padding: 6px;
   border: 1px solid var(--border-strong);
