@@ -1161,7 +1161,7 @@ const firebaseConfig = {
     function applyThemeMode(mode) {
       const isDark = mode === "dark" || (mode === "system" && systemThemeQuery.matches);
       document.documentElement.dataset.theme = isDark ? "dark" : "light";
-      document.getElementById("themeColorMeta").content = isDark ? "#070b14" : "#4f46e5";
+      document.getElementById("themeColorMeta").content = isDark ? "#070b14" : "#0369a1";
     }
 
     function loadAppearance() {

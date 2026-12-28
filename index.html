@@ -4,14 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
-  <link rel="icon" type="image/png" href="Logo.png?v=7">
+  <link rel="icon" type="image/png" sizes="32x32" href="Logo-32.png?v=10">
+  <link rel="icon" type="image/png" sizes="192x192" href="Logo-192.png?v=10">
   <title>WordPulse 智慧英文寶庫</title>
   <meta name="description" content="高效率現代化英文背單字系統，支援 3D 卡牌翻轉記憶、Google 語音朗讀、拼字挑戰測驗與學習進度追蹤。">
 
   <!-- PWA Manifest & App Icons -->
-  <link rel="manifest" href="manifest.json?v=7">
-  <link rel="apple-touch-icon" href="Logo.png?v=7">
-  <meta name="theme-color" content="#4f46e5" id="themeColorMeta">
+  <link rel="manifest" href="manifest.json?v=10">
+  <link rel="apple-touch-icon" href="Logo.png?v=10">
+  <meta name="theme-color" content="#0369a1" id="themeColorMeta">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="WordPulse">
@@ -24,7 +25,7 @@
     rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 
 <body>
@@ -143,7 +144,7 @@
     <header class="app-header">
       <div class="brand-section">
         <div class="brand-logo" title="WordPulse 應用程式圖標">
-          <img src="Logo.png?v=7" alt="WordPulse Logo" width="48" height="48">
+          <img src="Logo-96.png?v=10" srcset="Logo-96.png?v=10 1x, Logo-192.png?v=10 2x" alt="WordPulse Logo" width="48" height="48" decoding="async">
         </div>
         <div class="brand-info">
           <h1>WordPulse 單字脈動</h1>
@@ -752,17 +753,17 @@
       <svg class="app-dialog-art" viewBox="0 0 420 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <linearGradient id="dialogGradient" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#818cf8" />
-            <stop offset="1" stop-color="#c4b5fd" />
+            <stop offset="0" stop-color="#0284c7" />
+            <stop offset="1" stop-color="#2dd4bf" />
           </linearGradient>
         </defs>
         <circle cx="340" cy="5" r="95" fill="url(#dialogGradient)" opacity=".16" />
-        <circle cx="385" cy="30" r="53" fill="#38bdf8" opacity=".12" />
-        <path d="M230 110c40-47 79-43 115-16s54 25 90-7v63H230z" fill="#a5b4fc" opacity=".22" />
-        <path d="M266 112c35-30 70-28 103-7s47 21 66 8" fill="none" stroke="#818cf8" stroke-width="2"
-          stroke-linecap="round" opacity=".55" />
+        <circle cx="385" cy="30" r="53" fill="#14b8a6" opacity=".12" />
+        <path d="M230 110c40-47 79-43 115-16s54 25 90-7v63H230z" fill="#7dd3fc" opacity=".22" />
+        <path d="M266 112c35-30 70-28 103-7s47 21 66 8" fill="none" stroke="#0d9488" stroke-width="2"
+          stroke-linecap="round" opacity=".5" />
         <path d="M345 43l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#fff" opacity=".9" />
-        <circle cx="300" cy="75" r="3" fill="#6366f1" opacity=".65" />
+        <circle cx="300" cy="75" r="3" fill="#0369a1" opacity=".6" />
       </svg>
       <div class="app-dialog-content">
         <div class="app-dialog-icon" id="appDialogIcon" aria-hidden="true"></div>
